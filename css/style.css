@@ -1,0 +1,83 @@
+/* OhMio Facts — spark yellow #FFD23F, ink #141414, paper #FFFDF5; Baloo 2 (self-hosted, OFL) */
+@font-face { font-family: "Baloo 2"; font-weight: 700; font-display: swap;
+  src: url("../fonts/baloo-2-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Baloo 2"; font-weight: 700; font-display: swap;
+  src: url("../fonts/baloo-2-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Baloo 2"; font-weight: 800; font-display: swap;
+  src: url("../fonts/baloo-2-800-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Baloo 2"; font-weight: 800; font-display: swap;
+  src: url("../fonts/baloo-2-800-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --spark: #FFD23F;
+  --ink: #141414;
+  --paper: #FFFDF5;
+  --sand: #F1EEE6;
+  --muted: #5F5B52;
+  --line: #D8D3C7;
+  --display: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.65 var(--body);
+}
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--spark); }
+a:hover { text-decoration-color: var(--ink); }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: min(100% - 40px, 760px); margin-inline: auto; }
+
+/* header */
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 40px; height: 40px; }
+.wordmark { display: flex; flex-direction: column; line-height: 0.95; }
+.wordmark b { font: 800 24px/0.95 var(--display); letter-spacing: -0.5px; }
+.wordmark span { font: 700 11px/1 var(--display); letter-spacing: 4.5px; padding-left: 1px; }
+.top nav { display: flex; gap: 18px; font-size: 15px; }
+.top nav a { text-decoration: none; }
+.top nav a[aria-current="page"], .top nav a:hover { text-decoration: underline; text-decoration-color: var(--spark); text-decoration-thickness: 3px; }
+
+/* hero */
+.hero { padding-block: 56px 40px; text-align: center; }
+.hero img { width: 132px; height: 132px; }
+.hero h1 { font: 800 clamp(40px, 8vw, 64px)/1 var(--display); letter-spacing: -1px; margin: 18px 0 10px; }
+.hero p { font-size: 19px; color: var(--muted); max-width: 34em; margin: 0 auto; }
+
+/* sections */
+main { padding-bottom: 56px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; }
+.doc h1 { font-weight: 800; font-size: clamp(34px, 6vw, 46px); margin: 44px 0 4px; letter-spacing: -0.5px; }
+.updated { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
+h2 { font-weight: 800; font-size: 26px; margin: 40px 0 8px; }
+h3 { font-weight: 700; font-size: 20px; margin: 26px 0 4px; }
+p, ul, ol { margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+.card { background: var(--sand); border-radius: 22px; padding: 22px 26px; margin: 26px 0; }
+.card h2 { margin-top: 0; }
+.langs { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
+.langs li { background: var(--spark); border-radius: 999px; padding: 2px 14px; font: 700 15px/1.8 var(--display); margin: 0; }
+.toc { border-left: 4px solid var(--spark); padding-left: 16px; margin: 0 0 8px; }
+.toc ol { margin: 0; padding-left: 20px; }
+
+/* footer */
+footer { border-top: 1px solid var(--line); background: var(--sand); font-size: 15px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 22px; }
+footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+footer a { color: var(--ink); }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .top .wrap { flex-direction: column; align-items: flex-start; }
+}
