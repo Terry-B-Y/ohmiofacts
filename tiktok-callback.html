@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikTok sign-in · OhMio Facts</title>
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <img src="assets/mark.svg" alt="" width="96" height="96">
+        <h1 id="title">TikTok sign-in</h1>
+        <p id="msg">This page passes a TikTok sign-in for the OhMio Facts app back to the computer that asked for it. There is nothing to do here.</p>
+        <p id="fallback" hidden>If the computer didn't pick it up, <a id="again" href="#">try again</a>, or copy this address into the terminal where the sign-in is waiting:</p>
+        <textarea id="url" rows="4" readonly hidden style="width:100%;font:inherit;font-size:14px"></textarea>
+      </div>
+    </section>
+  </main>
+  <script>
+    // TikTok only accepts an https redirect, so it comes here and goes on
+    // to the sign-in listener on the computer that started it. The code is
+    // useless without the app's secret, and expires in minutes.
+    (function () {
+      var q = location.search;
+      var p = new URLSearchParams(q);
+      if (!p.has('code') && !p.has('error')) return;
+      var target = 'http://127.0.0.1:8770/callback/' + q;
+      var key = 'ohmio-tiktok:' + (p.get('state') || '');
+      document.getElementById('again').href = target;
+      var box = document.getElementById('url');
+      box.value = target;
+      if (sessionStorage.getItem(key)) {
+        document.getElementById('title').textContent = 'Almost there';
+        document.getElementById('msg').hidden = true;
+        document.getElementById('fallback').hidden = false;
+        box.hidden = false;
+        return;
+      }
+      sessionStorage.setItem(key, '1');
+      document.getElementById('msg').textContent = 'Passing the sign-in to the computer…';
+      location.assign(target);
+    })();
+  </script>
+</body>
+</html>
